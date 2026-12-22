@@ -1,0 +1,853 @@
+
+/* =====================================
+   GENEL AYARLAR
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #f7f7f4;
+    --dark: #19191d;
+    --purple: #743cff;
+    --green: #d8ff67;
+    --orange: #ff9e82;
+    --gray: #777;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+section {
+    scroll-margin-top: 30px;
+}
+
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+header {
+    width: 100%;
+    background: var(--bg);
+}
+
+.navbar {
+    max-width: 1100px;
+    height: 85px;
+    margin: auto;
+    padding: 0 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 12px;
+    color: #555;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--purple);
+}
+
+.contact-btn {
+    background: var(--green);
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    background: var(--purple);
+    color: white;
+    transform: translateY(-3px);
+}
+
+
+/* =====================================
+   HERO ALANI
+===================================== */
+
+.hero {
+    max-width: 1100px;
+    min-height: 360px;
+    margin: auto;
+    padding: 45px 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-left {
+    flex: 1;
+}
+
+.status {
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+}
+
+.status::first-letter {
+    color: var(--purple);
+}
+
+.hero h1 {
+    font-size: 42px;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    margin-bottom: 18px;
+    max-width: 480px;
+}
+
+.description {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 430px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.purple-btn,
+.black-btn {
+    display: inline-block;
+    padding: 13px 18px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.purple-btn {
+    background: var(--purple);
+    color: white;
+}
+
+.black-btn {
+    background: var(--dark);
+    color: white;
+}
+
+.purple-btn:hover,
+.black-btn:hover {
+    transform: translateY(-4px);
+}
+
+.small-text {
+    color: #999;
+    font-size: 10px;
+    margin-top: 18px;
+}
+
+
+/* =====================================
+   HERO MOR KART
+===================================== */
+
+.hero-card {
+    width: 350px;
+    min-width: 350px;
+    height: 250px;
+
+    background: var(--purple);
+    color: white;
+
+    padding: 25px;
+    border-radius: 18px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    box-shadow: 0 15px 30px rgba(113, 59, 255, 0.2);
+    transition: 0.3s;
+}
+
+.hero-card:hover {
+    transform: translateY(-6px) rotate(1deg);
+}
+
+.card-top {
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.card-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.card-content h2 {
+    font-size: 21px;
+    line-height: 1.2;
+}
+
+.star {
+    color: var(--green);
+    font-size: 55px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags span {
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: bold;
+    background: white;
+    color: var(--dark);
+}
+
+.tags span:first-child {
+    background: var(--green);
+}
+
+.tags span:nth-child(2) {
+    background: var(--orange);
+}
+
+
+/* =====================================
+   KAYAN YAZI
+===================================== */
+
+.marquee {
+    width: 100%;
+    min-height: 45px;
+    background: var(--green);
+
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.marquee span {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 11px;
+    font-weight: bold;
+    animation: kayanYazi 22s linear infinite;
+}
+
+@keyframes kayanYazi {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+
+/* =====================================
+   ORTAK BÖLÜM AYARLARI
+===================================== */
+
+.section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 75px 55px;
+}
+
+.section-label {
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.section h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+
+/* =====================================
+   HAKKIMDA
+===================================== */
+
+.about {
+    min-height: 320px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-title h2 {
+    font-size: 35px;
+    line-height: 1.15;
+    max-width: 300px;
+}
+
+.about-content h3 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.about-content p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.about-tags span {
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   YETENEKLER
+===================================== */
+
+.skills {
+    max-width: none;
+    background: var(--dark);
+    color: white;
+
+    padding: 65px max(calc((100% - 990px) / 2), 30px);
+}
+
+.skills-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.skills-heading .section-label {
+    color: var(--green);
+}
+
+.skills-heading h2 {
+    font-size: 30px;
+    margin-top: 5px;
+}
+
+.skills-heading > p {
+    max-width: 220px;
+    color: #999;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.skill-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.skill-card {
+    background: #25252b;
+    padding: 25px;
+    min-height: 175px;
+
+    border: 1px solid #35353c;
+    border-radius: 15px;
+
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    background: #303037;
+    border-color: var(--purple);
+}
+
+.skill-tag {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 30px;
+    color: var(--dark);
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.green {
+    background: var(--green);
+}
+
+.orange {
+    background: var(--orange);
+}
+
+.white {
+    background: white;
+}
+
+.skill-card h3 {
+    font-size: 16px;
+    margin: 17px 0 10px;
+}
+
+.skill-card p {
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   PROJELER
+===================================== */
+
+.projects {
+    padding-top: 85px;
+    padding-bottom: 85px;
+}
+
+.projects > h2 {
+    max-width: 550px;
+    margin-bottom: 35px;
+}
+
+.project-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.project-card {
+    min-height: 190px;
+    padding: 25px;
+
+    background: white;
+    border: 1px solid #e9e9e5;
+    border-radius: 16px;
+
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.06);
+}
+
+.project-card span {
+    display: inline-block;
+    color: var(--purple);
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.project-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   EĞİTİM
+===================================== */
+
+.education {
+    padding-top: 65px;
+    padding-bottom: 75px;
+}
+
+.education h2,
+.certificates h2 {
+    margin-bottom: 30px;
+}
+
+.education-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    background: var(--green);
+    padding: 30px;
+    border-radius: 16px;
+}
+
+.education-box h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.education-box p {
+    font-size: 12px;
+    color: #555;
+}
+
+.education-year {
+    background: var(--dark);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   SERTİFİKALAR
+===================================== */
+
+.certificates {
+    padding-top: 65px;
+    padding-bottom: 85px;
+}
+
+.certificate-box {
+    background: white;
+    border: 1px solid #e9e9e5;
+    border-radius: 16px;
+    padding: 35px;
+    text-align: center;
+}
+
+.certificate-box h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.certificate-box p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 35px max(calc((100% - 990px) / 2), 30px) 20px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #35353c;
+}
+
+.footer-top p {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 20px;
+    color: #888;
+    font-size: 11px;
+}
+
+
+/* =====================================
+   TABLET UYUMLULUĞU
+===================================== */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 40px 30px;
+        gap: 25px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-card {
+        width: 310px;
+        min-width: 310px;
+    }
+
+    .section {
+        padding-left: 35px;
+        padding-right: 35px;
+    }
+
+    .skills {
+        padding-left: 35px;
+        padding-right: 35px;
+    }
+
+    .project-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =====================================
+   TELEFON UYUMLULUĞU
+===================================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        height: auto;
+        padding: 20px;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .contact-btn {
+        font-size: 10px;
+        padding: 10px 14px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        gap: 22px;
+        padding-bottom: 10px;
+    }
+
+    .nav-links a {
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 45px 25px;
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .description {
+        font-size: 12px;
+    }
+
+    .hero-card {
+        width: 100%;
+        min-width: 0;
+        height: 240px;
+    }
+
+    .hero-buttons {
+        gap: 8px;
+    }
+
+    .purple-btn,
+    .black-btn {
+        font-size: 10px;
+        padding: 12px 14px;
+    }
+
+    .marquee {
+        min-height: 40px;
+    }
+
+    .marquee span {
+        font-size: 10px;
+    }
+
+    .section {
+        padding: 55px 25px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-title h2 {
+        font-size: 31px;
+    }
+
+    .about-content h3 {
+        font-size: 18px;
+    }
+
+    .skills {
+        padding: 50px 25px 35px;
+    }
+
+    .skills-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .skills-heading h2 {
+        font-size: 25px;
+    }
+
+    .skills-heading > p {
+        max-width: 100%;
+    }
+
+    .skill-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-card {
+        min-height: 150px;
+    }
+
+    .projects > h2,
+    .education h2,
+    .certificates h2 {
+        font-size: 27px;
+    }
+
+    .project-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        min-height: 160px;
+    }
+
+    .education-box {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+    }
+
+    .certificate-box {
+        padding: 25px 18px;
+    }
+
+    .footer-top,
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    footer {
+        padding: 30px 25px 20px;
+    }
+}
+
+
+/* =====================================
+   KÜÇÜK TELEFONLAR
+===================================== */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-card {
+        padding: 20px;
+    }
+
+    .card-content h2 {
+        font-size: 19px;
+    }
+
+    .star {
+        font-size: 45px;
+    }
+
+    .section h2 {
+        font-size: 26px;
+    }
+}
